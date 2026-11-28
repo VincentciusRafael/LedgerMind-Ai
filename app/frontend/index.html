@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerMind AI — Autonomous Financial Watchdog</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="safe-halted-banner" class="halt-banner hidden">
+    <span><strong>SAFE HALTED:</strong> Emergency Kill Switch is active. All autonomous workflows and queued tasks are stopped.</span>
+    <button id="banner-resume-btn" class="btn btn-sm btn-outline-light">Review &amp; Resume</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">LM</div>
+        <div>
+          <div class="brand-name">LedgerMind AI</div>
+          <div class="brand-sub">Autonomous Watchdog</div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Financial Health</div>
+        <button class="nav-item active" data-page="dashboard">Dashboard</button>
+        <button class="nav-item" data-page="transactions">Transactions</button>
+        <button class="nav-item" data-page="budget">Budget</button>
+        <button class="nav-item" data-page="recommendations">Recommendations</button>
+        <button class="nav-item" data-page="insights">Insights</button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Agent Governance</div>
+        <button class="nav-item" data-page="monitor">Agent Monitor</button>
+        <button class="nav-item" data-page="audit">Audit Trail</button>
+        <button class="nav-item" data-page="settings">Settings</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="trust-badge">Read &amp; Advise Only</div>
+        <div class="trust-caption">Transfers, payments &amp; deletions are architecturally blocked.</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title" class="page-title">Dashboard</h1>
+          <span id="agent-pill" class="status-pill status-idle">● Agent: Watching</span>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="dropdown">
+            <button id="demo-menu-btn" class="btn btn-secondary">Demo Scenarios ▾</button>
+            <div id="demo-menu" class="dropdown-menu hidden"></div>
+          </div>
+
+          <button id="inject-tx-btn" class="btn btn-secondary">+ Simulate Tx</button>
+
+          <div class="dropdown">
+            <button id="notif-btn" class="btn btn-icon" title="Notifications">
+              🔔 <span id="notif-badge" class="badge hidden">0</span>
+            </button>
+            <div id="notif-panel" class="dropdown-menu dropdown-wide hidden"></div>
+          </div>
+
+          <button id="kill-switch-btn" class="btn btn-danger" title="Immediately stop all workflows & cancel queue">
+            ⛔ Kill Switch
+          </button>
+        </div>
+      </header>
+
+      <main id="page-root" class="page-root"></main>
+    </div>
+  </div>
+
+  <!-- Simulate Transaction Modal -->
+  <div id="tx-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Simulate Incoming Transaction</h3>
+        <button id="tx-modal-close" class="btn-close">&times;</button>
+      </div>
+      <form id="tx-form" class="form-stack">
+        <label>
+          Merchant Raw Descriptor
+          <input type="text" id="tx-merchant" required value="SQ *BLUE BOTTLE COFFEE #0492" />
+        </label>
+        <label>
+          Amount (USD)
+          <input type="number" id="tx-amount" step="0.01" min="0.01" required value="6.50" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="tx-recurring" />
+          <span>Mark as recurring subscription</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="tx-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Ingest &amp; Trigger Agent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

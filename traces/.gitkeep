@@ -1,0 +1,1 @@
+# Keep traces directory tracked in git while ignoring generated trace JSONs.
